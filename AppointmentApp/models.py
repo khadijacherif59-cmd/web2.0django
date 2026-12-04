@@ -25,11 +25,16 @@ class Appointment(models.Model):
     updated_at=models.DateTimeField(auto_now=True)
     appointment_date=models.DateTimeField(blank=False)
 
-    def clean(self):
-        modified_date=self._state.adding or (Appointment.objects.filter(pk=self.pk,appointment_date=self.appointment_date).exists() )
-        if modified_date and self.appointment_date <= timezone.now():
-            raise ValidationError("la date du rendez-vous doit etre dans le futur.")
+    def __str__(self):
+        return f'{self.reason}'
 
+    def clean(self):
+        super().clean()
+        if self.appointment_date and self.appointment_date <= timezone.now():
+            raise ValidationError({
+                "appointment_date": "La date du rendez-vous doit être dans le futur."
+            })
+            
     class Meta():
         ordering=["appointment_date"]
         constraints=[models.UniqueConstraint(

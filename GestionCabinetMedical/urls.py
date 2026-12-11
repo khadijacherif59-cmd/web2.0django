@@ -16,8 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from AppointmentApp import listRdvs
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("account/", include("AccountApp.urls")),
+    path("rdvs/", include("AppointmentApp.urls")),
 ]

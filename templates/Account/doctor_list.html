@@ -8,13 +8,36 @@
 <body>
     <h1>Doctor List</h1>
     {{doctors}}
-    <table>
+    <table border="1">
         <tr>
             <th>Username</th>
             <th>First name</th>
             <th>Last name</th>
             <th>licence number</th>
+            <th>phone</th>
+            <th>specialities</th>
+            <th>Action</th>
         </tr>
+        {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor.username }}</td>
+            <td>{{ doctor.first_name }}</td>
+            <td>{{ doctor.last_name }}</td>
+            <td>{{ doctor.licence_number }}</td>
+            <td>{{ doctor.phone }}</td>
+            <td>{{ doctor.specialities.all }}</td>
+                <ul>
+                    {% for s in doctor.specialities.all %}
+                        <li>{{ s.name }}</li>
+                    {% endfor %}
+                </ul>
+            <td><a href="{% url 'doctorDetailsLV' doctor.id %}">View</a></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Aucun médecin trouvé.</td>
+        </tr>
+        {% endfor %}
     </table>
 </body>
 </html>

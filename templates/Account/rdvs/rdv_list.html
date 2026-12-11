@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <h1>RDV List</h1>
+        <a href="{% url 'addRdv' %}">Add rdv</a>
+        <table border="1">
+        <tr>
+            <th>reason</th>
+            <th>date</th>
+            <th>status</th>
+            <th>duration</th>
+            <th>doctor</th>
+            <th>patient</th>
+        </tr>
+        {% for rdv in rdv %}
+        <tr>
+            <td>{{ rdv.reason }}</td>
+            <td>{{ rdv.date }}</td>
+            <td>{{ rdv.status }}</td>
+            <td>{{ rdv.duration }}</td>
+            <td>{{ rdv.doctor }}</td>
+            <td>{{ rdv.patient }}</td>
+        </tr>
+        <td><a href="{% url 'rdvDetailsLV' rdv.id %}">View</a></td>
+        {% empty %}
+        <tr>
+            <td colspan="4">Aucun rendez-vous trouvé.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

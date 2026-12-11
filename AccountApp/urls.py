@@ -1,7 +1,10 @@
 from django.urls import path
-from .views import doctorList, home
+from . import views
 urlpatterns = [
     #path(route,methode,name)
-    path("home/", home, name="appAccount_home"),
-    path("doctors/", doctorList, name="appAccount_doctorList"),
+    path("home/", views.home, name="appAccount_home"),
+    path("doctors/", views.doctorList, name="appAccount_doctorList"),
+    path("doctorsLV", views.doctorListView.as_view(), name="doctorsLV"),
+    path("doctors/<int:doctor_id>/", views.doctorDetail, name="doctorDetails"),
+    path("doctorsLV/<int:pk>/", views.doctorDetailView.as_view(), name="doctorDetailsLV"),
 ]

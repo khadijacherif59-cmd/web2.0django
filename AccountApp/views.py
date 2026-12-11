@@ -10,3 +10,14 @@ def doctorList(request):
     doctorList=Doctor.objects.all()
     return render(request, "Account/doctor_list.html", {"doctors":doctorList})
 
+def doctorDetail(request, doctor_id):
+    doctor=Doctor.objects.get(id=doctor_id)
+    return render(request, "Account/doctor_detail.html", {"doctor":doctor})
+
+def doctorListView(request):
+    doctorList=Doctor.objects.all()
+    return render(request, "Account/doctor_list.html", {"doctors":doctorList})
+
+def doctorDetailView(request, pk):
+    doctor=Doctor.objects.get(id=pk)
+    return render(request, "Account/doctor_detail.html", {"doctor":doctor})
